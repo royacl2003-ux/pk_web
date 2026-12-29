@@ -52,24 +52,26 @@ nav{display:flex;gap:4px}nav a{padding:12px;text-decoration:none;font-weight:600
 nav a:hover{text-decoration:underline}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--gold);text-underline-offset:8px}
 #menu{display:none}
 
-/* Opening: a night road you dive into */
-.home #app{margin-top:-73px}
-.dive{position:relative;height:100vh;height:100svh;min-height:560px;background:var(--ink);color:#fff}
-.dive-in{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(var(--gut),calc((100vw - 1360px)/2 + var(--gut))) clamp(28px,5vh,56px)}
-.dive picture,.dive canvas{position:absolute;inset:0;width:100%;height:100%}
+/* Opening: a night road */
+.dive{position:relative;height:calc(100vh - 73px);height:calc(100svh - 73px);min-height:520px;max-height:1100px;background:var(--ink);color:#fff}
+.dive-in{height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(var(--gut),calc((100vw - 1360px)/2 + var(--gut))) clamp(28px,5vh,56px)}
+.dive picture{position:absolute;inset:0}
 .dive picture img{width:100%;height:100%;object-fit:cover;object-position:56% 50%;display:block}
-.dive picture{transform-origin:57% 46%}.dive canvas{mix-blend-mode:screen;pointer-events:none}
 .dive-in:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,17,.55),transparent 26%,transparent 42%,rgba(12,23,17,.9))}
-.dive-say{position:relative;z-index:2;transform-origin:30% 100%}
+.dive-say{position:relative;z-index:2}
 .dive h1{font-size:clamp(58px,10.6vw,196px);line-height:.86;letter-spacing:-.045em;margin:0 0 .16em -.04em;text-shadow:0 4px 40px rgba(12,23,17,.5)}
 .dive-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}.dive-foot p{margin:0;font-size:clamp(19px,1.8vw,26px)}
 .dive :focus-visible{outline-color:var(--gold)}
 
-/* One bike, one colour, one screen */
-.slide{position:relative;height:100vh;height:100svh;min-height:600px;background:var(--bg);color:var(--fg)}
-.slide-in{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:grid;place-items:center}
-.word{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);font-weight:800;font-stretch:125%;line-height:.8;letter-spacing:-.05em;white-space:nowrap;font-size:min(calc(112vw/var(--n)),78vh);opacity:.95}
-.stand{position:relative;width:min(74vw,calc(74vh*var(--ar)),var(--max));margin-top:-2vh}
+/* Showcase: one bike, one colour; swipe or use the names below */
+.show{margin-top:clamp(56px,8vw,104px);background:var(--ink);color:#fff}
+.reel{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:min(82vh,820px);height:min(82svh,820px);min-height:560px;overflow:hidden;display:grid;place-items:center;background:var(--bg);color:var(--fg)}
+.pickb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}.pickb div{display:flex;flex-wrap:wrap;gap:0 clamp(4px,2vw,28px)}
+.pickb button{min-width:44px;min-height:48px;padding:0 10px;border:0;border-bottom:4px solid transparent;background:none;color:#cbd3cc;font:inherit;font-weight:700;cursor:pointer}.pickb button:hover,.pickb [aria-current]{color:#fff}.pickb [aria-current]{border-color:var(--gold)}
+.pickb .go button{border:2px solid #cbd3cc;border-radius:50%;width:48px;padding:0;color:#fff;font-size:22px;line-height:1}.pickb .go{flex-wrap:nowrap;gap:10px}.pickb :focus-visible{outline-color:var(--gold)}
+.word{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);font-weight:800;font-stretch:125%;line-height:.8;letter-spacing:-.05em;white-space:nowrap;font-size:min(calc(112vw/var(--n)),62vh)}
+.stand{position:relative;width:min(74vw,calc(min(60vh,600px)*var(--ar)),var(--max));margin-top:-2vh}
 .stand img{display:block;width:100%;height:auto;position:relative}
 .stand:after{content:"";position:absolute;left:4%;right:4%;bottom:-2%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);z-index:-1}
 .stand{z-index:0}
@@ -99,15 +101,15 @@ nav a:hover{text-decoration:underline}nav a[aria-current]{text-decoration:underl
 .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}.head a{font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 22px}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .bike{display:block;text-decoration:none}.bike h3{margin:14px 0 2px}.bike:hover h3{text-decoration:underline;text-decoration-thickness:2px}
-.ph{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:var(--mist);border-radius:var(--r);overflow:hidden;color:var(--soft)}
-.ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:5%}
-.ph img.scene{object-fit:cover;mix-blend-mode:normal;padding:0}.ph img.tall{object-position:50% 82%}
+.ph{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;color:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:contain;padding:5%}
+.ph img.scene{object-fit:cover;padding:0}.ph img.tall{object-position:50% 82%}
 .price{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}.facts{display:flex;flex-wrap:wrap;gap:0 18px;color:var(--soft);font-size:16px}
 .out{color:var(--bad);font-weight:700}
 .brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:24px 18px}.brands a{text-decoration:none;font-weight:700;line-height:1.3}.brands a:hover{text-decoration:underline}
-.brands .ph{background:#fff;border:1px solid var(--line);margin-bottom:10px}.brands img{padding:0;mix-blend-mode:normal}.brands small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.brands .ph{margin-bottom:10px}.brands img{padding:0}.brands small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
 .why{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:46vh;margin-top:clamp(56px,8vw,104px);background:var(--ink);color:#fff;overflow:hidden;padding:clamp(48px,9vh,100px) 0 clamp(32px,6vh,64px)}
-.why>img,.visit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.why>img{height:116%;top:-8%;object-position:46% 50%}
+.why>img,.visit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.why>img{object-position:46% 50%}
 .why:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,34,27,.62),transparent 34%,rgba(12,23,17,.35) 56%,rgba(12,23,17,.94))}
 .why .wrap{position:relative;z-index:1;width:100%}.why h2{font-size:clamp(44px,8vw,128px);max-width:6ch;line-height:.88;letter-spacing:-.04em}
 .why dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.why dt{font-weight:700;font-size:22px;line-height:1.2;margin-bottom:6px}.why dd{margin:0;color:#e3e8e2}
@@ -145,58 +147,16 @@ footer{background:var(--ink);color:#d6dcd5;border-top:1px solid #33433a;padding:
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}footer p{margin:0}footer .links{display:flex;flex-wrap:wrap;gap:4px 22px}footer .links a{padding:6px 0}
 footer:empty{display:none}#quick{display:none}
 
-/* Scroll motion: things ride in as they enter the screen and ride out as they leave it.
-   It follows the scroll position, so it plays backwards on the way up. Browsers without support show the page still. */
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
- .home header{animation:cover linear both;animation-timeline:scroll(root);animation-range:0 70vh}
- .dive{height:190vh;height:190svh;view-timeline:--dive}
- .dive picture{animation:dive ease-in both;animation-timeline:--dive;animation-range:contain 0% exit 40%}
- .dive-say{animation:through ease-in both;animation-timeline:--dive;animation-range:contain 0% contain 80%}
- .slide{height:165vh;height:165svh;view-timeline:--slide}
- .word{animation:drift linear both;animation-timeline:--slide;animation-range:cover}
- .stand{animation:ridein linear both;animation-timeline:--slide;animation-range:cover}
- .plate{animation:plate linear both;animation-timeline:--slide;animation-range:cover}
- .why>img{animation:pan linear both;animation-timeline:view()}
- .why h2,.visit h2{transform-origin:0 100%;animation:lean linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
- header:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 26px,transparent 26px 38px);animation:lane linear both;animation-timeline:scroll(root)}
- .bike{animation:flow linear both;animation-timeline:view()}
- .grid.four .bike:nth-child(4n+2){--rise:84px}.grid.four .bike:nth-child(4n+3){--rise:120px}.grid.four .bike:nth-child(4n){--rise:156px}
- .grid:not(.four) .bike:nth-child(even){--rise:100px}
- .sec h2:not(#fh){transform-origin:0 100%;animation:lean linear both;animation-timeline:view();animation-range:entry 0% cover 16%}
- .brands a{animation:roll linear both;animation-timeline:view()}.brands a:nth-child(even){--from:90px}
- .why dl div{animation:roll linear both;animation-timeline:view();--from:70px}
- .views img,video{animation:open linear both;animation-timeline:view()}
- .visit{animation:widen linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-}}
-@keyframes cover{from{background:transparent}to{background:var(--ink)}}
-@keyframes dive{60%{opacity:1}to{scale:2.5;opacity:0}}
-@keyframes through{70%{opacity:1}to{scale:2.2;translate:-6% 30%;opacity:0}}
-@keyframes ridein{entry 0%{translate:75vw 0;rotate:4deg}contain 8%{translate:0 0;rotate:0deg}contain 82%{translate:0 0;rotate:0deg}exit 90%{translate:-95vw 0;rotate:-4deg}}
-@keyframes drift{from{translate:-16vw 0}to{translate:16vw 0}}
-@keyframes plate{entry 60%{opacity:0}contain 10%{opacity:1}contain 85%{opacity:1}exit 35%{opacity:0}}
-@keyframes pan{from{translate:0 -6%}to{translate:0 6%}}
-@keyframes lane{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes flow{entry 0%{translate:0 var(--rise,48px);opacity:.15}entry 85%{translate:0 0;opacity:1;scale:1}exit 25%{translate:0 0;opacity:1;scale:1}exit 100%{translate:0 -24px;opacity:.15;scale:.93}}
-@keyframes lean{from{transform:translateX(-90px) skewX(-14deg);opacity:.15}to{transform:none;opacity:1}}
-@keyframes roll{entry 0%{translate:var(--from,-90px) 0;opacity:.15}entry 100%{translate:0 0;opacity:1}exit 25%{translate:0 0;opacity:1}exit 100%{translate:calc(var(--from,-90px)*-.5) 0;opacity:.15}}
-@keyframes open{entry 0%{clip-path:inset(16% 10% round 44px);scale:.94}entry 90%{clip-path:inset(0 round 10px);scale:1}exit 20%{clip-path:inset(0 round 10px);scale:1}exit 100%{clip-path:inset(12% 7% round 44px);scale:.96}}
-@keyframes widen{from{clip-path:inset(0 7% round 44px 44px 0 0)}to{clip-path:inset(0 round 0)}}
-/* Page changes: the photo you tap grows into the bike's page, and shrinks back when you return */
-header{view-transition-name:top}
-::view-transition-group(bike){animation-duration:.45s;animation-timing-function:cubic-bezier(.16,1,.3,1);z-index:2}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
-::view-transition-old(bike),::view-transition-new(bike){height:100%;object-fit:cover}
-
 @media(max-width:1000px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:1fr 1fr}.bar label:first-child{grid-column:1/-1}}
 @media(max-width:860px){
  #menu{display:inline-flex;min-height:44px;padding:6px 16px}.top{flex-wrap:wrap;gap:0 12px;padding-top:10px;padding-bottom:10px;min-height:64px}
  nav{display:none;width:100%;flex-direction:column;padding-bottom:12px}nav.open{display:flex}
- .stand{width:min(92vw,calc(60vh*var(--ar)))}.word{transform:translate(-50%,-135%)}.dive-in,.slide-in{padding-bottom:0}.plate{bottom:92px}.dive-in{padding-bottom:98px}
+ .stand{width:min(92vw,calc(60vh*var(--ar)))}.word{transform:translate(-50%,-135%)}.dive-in{padding-bottom:98px}
  .budget{margin-left:0}.dots{height:104px}.dots i{width:8px;height:8px}
  .det,.contact{grid-template-columns:minmax(0,1fr)}.why dl{grid-template-columns:repeat(2,minmax(0,1fr))}
  #quick{position:sticky;bottom:0;z-index:15;display:flex;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}#quick .btn{flex:1;padding:9px 10px}#toast{bottom:90px}
 }
-@media(max-width:560px){.lane span:nth-of-type(odd){display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.bike h3{font-size:17px}.facts{font-size:15px;display:block}.facts span{display:block}.logo img{width:62px}.logo{font-size:20px}.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.visit:after{background:linear-gradient(180deg,rgba(12,23,17,.7),rgba(12,23,17,.88))}}
+@media(max-width:560px){.pickb .go{display:none}.pickb div{width:100%;justify-content:space-between}.slide{height:66vh;height:66svh;min-height:500px}.lane span:nth-of-type(odd){display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.bike h3{font-size:17px}.facts{font-size:15px;display:block}.facts span{display:block}.logo img{width:62px}.logo{font-size:20px}.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.visit:after{background:linear-gradient(180deg,rgba(12,23,17,.7),rgba(12,23,17,.88))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body class="home">
 <a class="skip" href="#app" onclick="event.preventDefault();app.focus()">Skip to content</a>
@@ -287,7 +247,7 @@ function chrome(bike){
  $('#ft').innerHTML=`<div class="wrap"><p>${esc(company())} Habiganj, also known as Habiganj EBike<br>${esc(address())}</p><div class="links"><a href="#/bikes" onclick="fresh()">All bikes</a><a href="#/brands">Brands</a><a href="#/contact">Contact</a>${/^https?:/.test(S.facebook||'')?`<a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a>`:''}<a href="#/admin">Admin login</a></div></div>`;
  $('#quick').innerHTML=callBtn('line','Call')+waBtn(bike?'I want to know about '+bike:'I want to know about your electric bikes','WhatsApp');
 }
-const fresh=()=>{Q={};listY=0;if(location.hash=='#/bikes')route()};
+const fresh=()=>{Q={};listY=0;if(location.hash=='#/bikes')show()};
 const say=t=>{const el=$('#toast');el.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>el.textContent='',4000)};
 function menu(open=!$('#nav').classList.contains('open')){$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
 
@@ -319,27 +279,35 @@ const CLAIM='<p class="note">Range and speed are the makers’ figures. Load, ro
 const NIGHT='1796761277763';
 const SHOW=[['1796760760092','STASH','#e8b92a','#14221b',970,636,1060],['1796759916830','ORION','#0c6f69','#ffffff',1000,965,1000],['1796671957868','MIKU','#c2330f','#ffffff',634,467,800],['1796759774811','FINIX','#7cc242','#14221b',921,1000,900]];
 const byPhoto=k=>B.find(x=>photos(x).some(u=>u.includes('/'+k)));
-const slide=([k,word,bg,fg,w,h,max])=>{const x=byPhoto(k);if(!x)return '';const r=short(x.range_km,'km'),v=short(x.top_speed,'km/h');return `<section class="slide" style="--bg:${bg};--fg:${fg};--n:${word.length};--ar:${(w/h).toFixed(3)};--max:${max}px"><div class="slide-in"><div class="word" aria-hidden="true">${word}</div><div class="stand"><img src="img/cut-${k}.webp" width="${w}" height="${h}" alt="${esc(x.name.trim())}" loading="lazy" decoding="async"></div><div class="plate"><div><h2>${esc(x.name.trim())}</h2><p>${[tk(x.price),r&&r+' range',v].filter(Boolean).join(', ')}</p></div><a class="btn" href="#/bike/${esc(x.id)}">See this bike</a></div></div></section>`};
+const slide=([k,word,bg,fg,w,h,max])=>{const x=byPhoto(k);if(!x)return '';const r=short(x.range_km,'km'),v=short(x.top_speed,'km/h');return `<article class="slide" style="--bg:${bg};--fg:${fg};--n:${word.length};--ar:${(w/h).toFixed(3)};--max:${max}px"><div class="word" aria-hidden="true">${word}</div><div class="stand"><img src="img/cut-${k}.webp" width="${w}" height="${h}" alt="${esc(x.name.trim())}" loading="lazy" decoding="async"></div><div class="plate"><div><h2>${esc(x.name.trim())}</h2><p>${[tk(x.price),r&&r+' range',v].filter(Boolean).join(', ')}</p></div><a class="btn" href="#/bike/${esc(x.id)}">See this bike</a></div></article>`};
+const showcase=()=>{const L=SHOW.filter(q=>byPhoto(q[0]));return L.length?`<section class="show" aria-label="Bikes up close"><div class="reel" tabindex="0" role="group" aria-label="Swipe for the next bike">${L.map(slide).join('')}</div><div class="wrap pickb"><div>${L.map((q,i)=>`<button type="button" onclick="turn(${i})">${q[1]}</button>`).join('')}</div><div class="go"><button type="button" aria-label="Previous bike" onclick="turn(at()-1)">‹</button><button type="button" aria-label="Next bike" onclick="turn(at()+1)">›</button></div></div></section>`:''};
+// The browser does the sliding; these only say where to.
+const at=()=>{const r=$('.reel');return Math.round(r.scrollLeft/r.clientWidth)};
+function turn(i){const r=$('.reel'),n=r.children.length;r.scrollTo({left:(i+n)%n*r.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function reel(){
+ const r=$('.reel');if(!r)return;const b=[...document.querySelectorAll('.pickb div:first-child button')];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)b.forEach((x,i)=>r.children[i]==e.target?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))}),{root:r,threshold:.6});
+ [...r.children].forEach(s=>io.observe(s));
+}
 const scene=(n,alt)=>`<img src="img/scene-${n}.webp" srcset="img/scene-${n}-m.webp 800w,img/scene-${n}.webp 1400w" sizes="100vw" width="1400" height="788" alt="${alt}" loading="lazy" decoding="async">`;
 const BUDGETS=[75000,100000,150000,200000,300000];
 function home(){
  const night=byPhoto(NIGHT),shown=SHOW.map(q=>byPhoto(q[0])),more=B.filter(x=>x.featured&&!shown.includes(x)).slice(0,8);
  const far=Math.max(100,Math.ceil(Math.max(0,...ALL.map(km))/10)*10),at=d=>(d-10)/(far-10),seen={};
  const dots=ALL.filter(x=>km(x)>=10).sort((a,b)=>km(a)-km(b)).map(x=>{const d=Math.round(km(x)/5)*5,n=seen[d]=(seen[d]??-1)+1;return `<i data-km="${km(x)}" data-p="${+x.price||0}" style="left:calc(var(--thumb)/2 + ${at(d).toFixed(4)}*(100% - var(--thumb)) + ${Math.floor(n/8)*11}px);bottom:${6+n%8*11}px"></i>`}).join('');
- app.innerHTML=`<section class="dive"><div class="dive-in"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/scene-night-m.webp"><img src="img/scene-night.webp" width="1400" height="788" alt="${esc(night?.name||'Electric motorcycle')} on a city road at night" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas><div class="dive-say"><h1>${esc(S.hero_title||'Ride electric')}</h1><div class="dive-foot"><p>${esc(S.hero_text||'Find the electric bike that fits your daily ride.')}</p><div class="btns"><a class="btn gold" href="#/bikes" onclick="Q={}">See all ${ALL.length} bikes</a><a class="btn onink" href="#/contact">Visit the showroom</a></div></div></div></div></section>
+ app.innerHTML=`<section class="dive"><div class="dive-in"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/scene-night-m.webp"><img src="img/scene-night.webp" width="1400" height="788" alt="${esc(night?.name||'Electric motorcycle')} on a city road at night" fetchpriority="high"></picture><div class="dive-say"><h1>${esc(S.hero_title||'Ride electric')}</h1><div class="dive-foot"><p>${esc(S.hero_text||'Find the electric bike that fits your daily ride.')}</p><div class="btns"><a class="btn gold" href="#/bikes" onclick="Q={}">See all ${ALL.length} bikes</a><a class="btn onink" href="#/contact">Visit the showroom</a></div></div></div></div></section>
  <section class="finder" aria-label="Find a bike by distance"><div class="wrap"><div class="ask"><label for="km">How far do you ride in a day? <output id="kmo" for="km"></output></label>
  <div class="budget"><label for="bud">Budget</label><select id="bud" onchange="find(true)"><option value="0">Any price</option>${BUDGETS.map(b=>`<option value="${b}" ${Q.max==b?'selected':''}>Up to ${tk(b)}</option>`).join('')}</select></div></div>
  <div class="dots" aria-hidden="true">${dots}</div></div>
  <div class="road"><div class="wrap"><div class="lane">${[25,50,75,100,125,150,175].filter(d=>d<far-4).map(d=>`<span style="left:calc(var(--thumb)/2 + ${at(d).toFixed(4)}*(100% - var(--thumb)))">${d} km</span>`).join('')}<input id="km" type="range" min="10" max="${far}" step="5" value="${Q.min||60}" oninput="played=true;find()"></div></div></div></section>
  <div class="wrap"><section class="sec" style="padding-top:44px"><div class="head"><h2 id="fh" aria-live="polite"></h2><a id="fall" href="#/bikes" onclick="Q={min:+$('#km').value,max:+$('#bud').value,sort:'l'}">See them all</a></div><div id="fg" class="grid four"></div><p class="note">Each dot on the road is one model, placed at the range its maker lists, or the lower figure when there are two. Load, roads and riding style change real range. The cheapest matches are shown first.</p></section>
- </div><div style="margin-top:clamp(56px,8vw,104px)">${SHOW.map(slide).join('')}</div><div class="wrap">
+ </div>${showcase()}<div class="wrap">
  ${S.promotional_video_url?`<section class="sec"><h2 style="margin-bottom:24px">See the bikes in action</h2><video controls playsinline preload="metadata" src="${esc(S.promotional_video_url)}"></video></section>`:''}
  ${more.length?`<section class="sec"><div class="head"><h2>Picked by our team</h2></div><div class="grid">${more.map(card).join('')}</div></section>`:''}
  <section class="sec"><div class="head"><h2>Just arrived</h2><a href="#/bikes" onclick="Q={}">See all bikes</a></div><div class="grid four">${B.slice(0,8).map(card).join('')||'<p class="soft">New bikes will appear here soon.</p>'}</div></section>
  ${K.length?`<section class="sec"><div class="head"><h2>Shop by brand</h2></div>${brandGrid()}</section>`:''}
  </div><section class="why">${scene('hills','Rider on an electric motorcycle passing green hills')}<div class="wrap"><h2>Why ride electric?</h2></div><div class="wrap"><dl><div><dt>No fuel to buy</dt><dd>You charge from a normal socket instead of queuing at the pump.</dd></div><div><dt>Quiet in traffic</dt><dd>The motor makes very little noise and pulls smoothly from a stop.</dd></div><div><dt>No exhaust</dt><dd>Nothing comes out of a tailpipe while you ride through the city.</dd></div><div><dt>Range you can plan</dt><dd>Every model lists its range, so you can match it to your day.</dd></div></dl></div></section>${visit()}`;
- find();drive();setTimeout(streaks,1500); // after the page has settled
-
+ find();drive();reel();
 }
 const visit=()=>`<section class="visit">${scene('lot','')}<div class="wrap"><div><h2>See them at the showroom</h2><p>${esc(address())}</p></div><div class="btns">${waBtn('I want to visit your showroom','Message us on WhatsApp','gold')}${callBtn('onink')}<a class="btn onink" target="_blank" rel="noopener" href="${esc(map())}">Get directions</a></div></div></section>`;
 function find(){
@@ -348,24 +316,6 @@ function find(){
  document.querySelectorAll('.dots i').forEach(i=>i.classList.toggle('off',+i.dataset.km<d||(max>0&&!(+i.dataset.p>0&&+i.dataset.p<=max))));
  $('#fh').textContent=r.length?`${models(r.length)} list${r.length==1?'s':''} ${d} km or more`:`No model lists ${d} km at this price`;$('#fall').hidden=r.length<5;
  const g=$('#fg');if(g.dataset.key!==key||!key){g.dataset.key=key;g.innerHTML=top.map(card).join('')||'<p class="soft">Raise the budget or shorten the distance to see bikes.</p>'}
-}
-// Light trails rushing past the road's vanishing point; scrolling faster makes them run faster.
-function streaks(){
- const c=$('.dive canvas');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const g=c.getContext('2d'),N=innerWidth<700?34:70,L=Array.from({length:N},()=>({a:Math.random()*6.283,z:Math.random(),w:.5+Math.random(),h:Math.random()}));
- let speed=.004,last=scrollY,on=false;
- const size=()=>{c.width=c.clientWidth;c.height=c.clientHeight};size();
- const ro=new ResizeObserver(size);ro.observe(c);
- const tick=()=>{
-  if(!c.isConnected){ro.disconnect();io.disconnect();return}if(!on)return;
-  const W=c.width,H=c.height,x=W*.57,y=H*.46,R=Math.hypot(W,H)*.75,v=Math.abs(scrollY-last);last=scrollY;speed+=(.004+Math.min(v,90)*.0005-speed)*.12;
-  g.clearRect(0,0,W,H);g.lineCap='round';
-  for(const s of L){s.z+=speed*(.5+s.w);if(s.z>1){s.z=0;s.a=Math.random()*6.283}
-   const p=s.z**3,q=Math.max(0,s.z-.05-speed*5)**3,cx=Math.cos(s.a),cy=Math.sin(s.a)*.62;
-   g.strokeStyle=(s.h<.55?'rgba(255,214,140,':s.h<.8?'rgba(170,215,255,':'rgba(255,90,60,')+Math.min(.75,p*2.2)+')';g.lineWidth=.6+p*5*s.w;
-   g.beginPath();g.moveTo(x+cx*R*q,y+cy*R*q);g.lineTo(x+cx*R*p,y+cy*R*p);g.stroke()}
-  requestAnimationFrame(tick)};
- const io=new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){last=scrollY;requestAnimationFrame(tick)}});io.observe(c);
 }
 // Once per visit the marker drives out to its starting point, to show that it moves.
 function drive(){
@@ -478,13 +428,6 @@ async function del(t,id){if(!confirm('Delete this? It cannot be undone.'))return
 
 /* ---------- ROUTER ---------- */
 const TITLES={bikes:'All electric bikes',brands:'Brands',revoo:'REVOO electric bikes',about:'About us',contact:'Contact',admin:'Admin'};
-// Marks the one photo that travels between a list and a bike's page.
-function morph(el){document.querySelectorAll('[data-vt]').forEach(n=>{n.style.viewTransitionName='';delete n.dataset.vt});if(el){el.style.viewTransitionName='bike';el.dataset.vt=''}}
-function route(e){
- const [p]=location.hash.replace(/^#\/?/,'').split('/');
- if(!e||p=='admin'||!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return show(e);
- document.startViewTransition(()=>show(e)).ready.catch(()=>{}); // a skipped animation still shows the page
-}
 function show(e){
  const [p,a]=location.hash.replace(/^#\/?/,'').split('/'),from=e?.oldURL?.split('#/')[1]||'';menu(false);document.body.classList.toggle('home',!p||!(p in TITLES||p=='bike'||p=='brand'));
  const name={'':home,bikes,brands,revoo:()=>brandPage(revooId()),about,contact,admin:()=>{admin()},bike:()=>detail(a),brand:()=>{brandPage(a)}}[p]||home;
@@ -493,10 +436,9 @@ function show(e){
  document.querySelectorAll('nav a').forEach(l=>l.getAttribute('href')=='#/'+p?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
  // Coming back from a bike returns you to your place in the list.
  window.scrollTo(0,p=='bikes'&&from.startsWith('bike/')?listY:0);if(e)app.focus({preventScroll:true});
- morph(p=='bike'?$('.shot'):from.startsWith('bike/')?[...document.querySelectorAll('a.bike')].find(c=>c.hash=='#/'+from)?.querySelector('.ph'):null);
 }
-document.addEventListener('click',e=>{const c=e.target.closest('a.bike');if(!c)return;if(location.hash=='#/bikes')listY=scrollY;morph(c.querySelector('.ph'))});
-window.addEventListener('hashchange',route);
-load().then(()=>route()).catch(e=>{console.error(e);window.removeEventListener('hashchange',route);window.addEventListener('hashchange',()=>location.reload());chrome();
+document.addEventListener('click',e=>{if(location.hash=='#/bikes'&&e.target.closest('a.bike'))listY=scrollY});
+window.addEventListener('hashchange',show);
+load().then(()=>show()).catch(e=>{console.error(e);window.removeEventListener('hashchange',show);window.addEventListener('hashchange',()=>location.reload());chrome();
  app.innerHTML=`<section class="wrap page"><h1>The bike list did not load</h1><p>Check your internet connection and try again. You can also reach the showroom directly.</p><div class="btns"><button class="btn" onclick="location.reload()">Try again</button>${waBtn('I want to know about your electric bikes','Message us on WhatsApp','line')}${callBtn()}</div></section>`});
 </script></body></html>
