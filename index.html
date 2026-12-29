@@ -13,7 +13,7 @@
 <style>
 @font-face{font-family:"Anek Bangla";font-weight:400 800;font-stretch:75% 125%;font-display:swap;src:url(fonts/anek-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Anek Bangla";font-weight:400 800;font-stretch:75% 125%;font-display:swap;src:url(fonts/anek-bengali.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
-:root{--gold:#c2a36d;--ink:#14221b;--road:#0c1711;--deep:#725622;--paper:#f7f6f2;--mist:#ebe8df;--line:#dcd8cb;--soft:#556058;--bad:#a52314;
+:root{--gold:#c2a36d;--ink:#14221b;--road:#08100c;--deep:#725622;--paper:#f7f6f2;--mist:#ebe8df;--line:#dcd8cb;--soft:#556058;--bad:#a52314;
  --gut:clamp(18px,4vw,56px);--thumb:44px;--r:10px}
 *{box-sizing:border-box}
 html{scrollbar-color:var(--deep) var(--mist);-webkit-text-size-adjust:100%}
@@ -40,7 +40,7 @@ p{margin:0 0 1em;max-width:68ch}
 .btn[disabled]{opacity:.55;cursor:progress}.btns{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Header */
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}header :focus-visible{outline-color:var(--gold)}
 .top{display:flex;align-items:center;gap:24px;min-height:72px}
 .logo{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font-weight:800;font-stretch:115%;font-size:22px;line-height:1;letter-spacing:-.02em}
 .logo img{width:76px;height:auto;display:block}
@@ -48,23 +48,38 @@ nav{display:flex;gap:4px}nav a{padding:12px;text-decoration:none;font-weight:600
 nav a:hover{text-decoration:underline}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--gold);text-underline-offset:8px}
 #menu{display:none}
 
-/* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);min-height:min(450px,58vh);background:var(--ink);color:#fff}.hero :focus-visible{outline-color:var(--gold)}
-.hero-say{align-self:center;padding:40px 0 40px max(var(--gut),calc((100vw - 1360px)/2 + var(--gut)));position:relative;z-index:1}
-.hero-say h1{font-size:clamp(44px,7vw,96px);line-height:.98;letter-spacing:-.035em;margin-bottom:16px}
-.hero-say p{font-size:clamp(19px,1.7vw,24px);line-height:1.4;margin-bottom:26px;max-width:32ch}
-.hero-bike{position:relative;display:block;text-decoration:none;min-height:300px;overflow:hidden;background:#fff;color:var(--ink);outline-offset:-6px}
-.hero-bike img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px 20px 24px}
-.hero-bike img.scene{object-fit:cover;padding:0}
-.hero-tag{position:absolute;right:var(--gut);bottom:16px;text-align:right;line-height:1.25;background:#fff;padding:6px 10px;border-radius:6px}.hero-tag b{display:block}
+/* Opening: a night road you dive into */
+.home #app{margin-top:-73px}
+.dive{position:relative;height:100vh;height:100svh;min-height:560px;background:var(--ink);color:#fff}
+.dive-in{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(var(--gut),calc((100vw - 1360px)/2 + var(--gut))) clamp(28px,5vh,56px)}
+.dive picture,.dive canvas{position:absolute;inset:0;width:100%;height:100%}
+.dive picture img{width:100%;height:100%;object-fit:cover;object-position:56% 50%;display:block}
+.dive picture{transform-origin:57% 46%}.dive canvas{mix-blend-mode:screen;pointer-events:none}
+.dive-in:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,17,.55),transparent 26%,transparent 42%,rgba(12,23,17,.9))}
+.dive-say{position:relative;z-index:2;transform-origin:30% 100%}
+.dive h1{font-size:clamp(58px,10.6vw,196px);line-height:.86;letter-spacing:-.045em;margin:0 0 .16em -.04em;text-shadow:0 4px 40px rgba(12,23,17,.5)}
+.dive-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}.dive-foot p{margin:0;font-size:clamp(19px,1.8vw,26px)}
+.dive :focus-visible{outline-color:var(--gold)}
+
+/* One bike, one colour, one screen */
+.slide{position:relative;height:100vh;height:100svh;min-height:600px;background:var(--bg);color:var(--fg)}
+.slide-in{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:grid;place-items:center}
+.word{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);font-weight:800;font-stretch:125%;line-height:.8;letter-spacing:-.05em;white-space:nowrap;font-size:min(calc(112vw/var(--n)),78vh);opacity:.95}
+.stand{position:relative;width:min(74vw,calc(74vh*var(--ar)),var(--max));margin-top:-2vh}
+.stand img{display:block;width:100%;height:auto;position:relative}
+.stand:after{content:"";position:absolute;left:4%;right:4%;bottom:-2%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);z-index:-1}
+.stand{z-index:0}
+.plate{position:absolute;left:max(var(--gut),calc((100vw - 1360px)/2 + var(--gut)));right:max(var(--gut),calc((100vw - 1360px)/2 + var(--gut)));bottom:clamp(20px,4vh,44px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+.plate h2{font-size:clamp(24px,2.6vw,38px);margin-bottom:4px}.plate p{margin:0;font-size:19px;font-weight:600}
+.slide .btn{background:var(--fg);border-color:var(--fg);color:var(--bg)}.slide .btn:hover{background:transparent;color:var(--fg)}.slide :focus-visible{outline-color:var(--fg)}
 
 /* The road: a distance slider with every model marked at its range */
-.finder{background:var(--gold);padding-top:26px}
-.ask{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 40px}.ask>label{font-size:clamp(22px,2.4vw,30px);font-weight:700;font-stretch:112%;line-height:1.2;letter-spacing:-.01em}
-.ask output{font-weight:800;white-space:nowrap}
+.finder{position:relative;background:var(--ink);color:#fff;padding-top:clamp(56px,9vh,110px)}.finder select{color:var(--ink)}.finder :focus-visible{outline-color:var(--gold)}
+.ask{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 40px}.ask>label{font-size:clamp(30px,4.6vw,68px);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.03em;max-width:15ch}
+.ask output{display:block;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
 .budget{display:flex;align-items:center;gap:10px;margin-left:auto;font-weight:600}.budget select{width:auto}
-.dots{position:relative;height:104px;margin-top:4px}
-.dots i{position:absolute;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ink);transition:opacity .25s}.dots i.off{opacity:.24}
+.dots{position:relative;height:132px;margin-top:10px}
+.dots i{position:absolute;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#ffe9b8;box-shadow:0 2px 12px 2px rgba(255,205,110,.75);transition:opacity .3s,scale .3s}.dots i.off{opacity:.28;scale:.6;box-shadow:none}
 .road{background:var(--road);color:#fff}.lane{position:relative;height:84px}
 .lane:before,.lane:after{content:"";position:absolute;left:0;top:27px;height:6px;width:100%;background:repeating-linear-gradient(90deg,#5d6b62 0 26px,transparent 26px 46px)}
 .lane:after{width:calc(var(--thumb)/2 + var(--x,.18)*(100% - var(--thumb)));background:repeating-linear-gradient(90deg,#fff 0 26px,transparent 26px 46px)}
@@ -87,10 +102,14 @@ nav a:hover{text-decoration:underline}nav a[aria-current]{text-decoration:underl
 .out{color:var(--bad);font-weight:700}
 .brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:24px 18px}.brands a{text-decoration:none;font-weight:700;line-height:1.3}.brands a:hover{text-decoration:underline}
 .brands .ph{background:#fff;border:1px solid var(--line);margin-bottom:10px}.brands img{padding:0;mix-blend-mode:normal}.brands small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
-.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px}.why dl{margin:0}.why dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}.why dt{font-weight:700;font-size:19px}.why dd{margin:0;color:var(--soft)}
+.why{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:46vh;margin-top:clamp(56px,8vw,104px);background:var(--ink);color:#fff;overflow:hidden;padding:clamp(48px,9vh,100px) 0 clamp(32px,6vh,64px)}
+.why>img,.visit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.why>img{height:116%;top:-8%;object-position:46% 50%}
+.why:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,34,27,.62),transparent 34%,rgba(12,23,17,.35) 56%,rgba(12,23,17,.94))}
+.why .wrap{position:relative;z-index:1;width:100%}.why h2{font-size:clamp(44px,8vw,128px);max-width:6ch;line-height:.88;letter-spacing:-.04em}
+.why dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.why dt{font-weight:700;font-size:22px;line-height:1.2;margin-bottom:6px}.why dd{margin:0;color:#e3e8e2}
 video{display:block;width:100%;max-height:620px;background:var(--ink);border-radius:var(--r)}
-.visit{margin-top:clamp(56px,8vw,104px);background:var(--ink);color:#fff;padding:clamp(44px,6vw,84px) 0}
-.visit .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 56px;align-items:end}.visit h2{margin-bottom:14px}.visit p{font-size:20px;color:#d6dcd5;margin:0}.visit .btns{justify-content:flex-end}
+.visit{position:relative;background:var(--ink);color:#fff;padding:clamp(72px,17vh,190px) 0 clamp(48px,9vh,96px);overflow:hidden}.visit>img{object-position:60% 60%}.visit:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,23,17,.94),rgba(12,23,17,.6) 55%,rgba(12,23,17,.25))}
+.visit .wrap{position:relative;z-index:1}.visit h2{font-size:clamp(40px,6.4vw,100px);line-height:.92;letter-spacing:-.035em;max-width:11ch;margin-bottom:22px}.visit p{font-size:20px;color:#d6dcd5;margin:0}.visit .btns{margin-top:28px}
 .visit :focus-visible,footer :focus-visible{outline-color:var(--gold)}
 
 /* Forms */
@@ -125,21 +144,33 @@ footer:empty{display:none}#quick{display:none}
 /* Scroll motion: things ride in as they enter the screen and ride out as they leave it.
    It follows the scroll position, so it plays backwards on the way up. Browsers without support show the page still. */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
- .hero{view-timeline:--hero}
- .hero-bike img{animation:rideoff linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
- .hero-say>*{animation:sayoff linear both;animation-timeline:--hero;animation-range:exit 5% exit 90%}.hero-say p{--off:-14%}.hero-say .btns{--off:-6%}
+ .home header{animation:cover linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+ .dive{height:190vh;height:190svh;view-timeline:--dive}
+ .dive picture{animation:dive ease-in both;animation-timeline:--dive;animation-range:contain 0% exit 40%}
+ .dive-say{animation:through ease-in both;animation-timeline:--dive;animation-range:contain 0% contain 80%}
+ .slide{height:165vh;height:165svh;view-timeline:--slide}
+ .word{animation:drift linear both;animation-timeline:--slide;animation-range:cover}
+ .stand{animation:ridein linear both;animation-timeline:--slide;animation-range:cover}
+ .plate{animation:plate linear both;animation-timeline:--slide;animation-range:cover}
+ .why>img{animation:pan linear both;animation-timeline:view()}
+ .why h2,.visit h2{transform-origin:0 100%;animation:lean linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
  header:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 26px,transparent 26px 38px);animation:lane linear both;animation-timeline:scroll(root)}
  .bike{animation:flow linear both;animation-timeline:view()}
  .grid.four .bike:nth-child(4n+2){--rise:84px}.grid.four .bike:nth-child(4n+3){--rise:120px}.grid.four .bike:nth-child(4n){--rise:156px}
  .grid:not(.four) .bike:nth-child(even){--rise:100px}
- .sec h2:not(#fh),.visit h2{transform-origin:0 100%;animation:lean linear both;animation-timeline:view();animation-range:entry 0% cover 16%}
+ .sec h2:not(#fh){transform-origin:0 100%;animation:lean linear both;animation-timeline:view();animation-range:entry 0% cover 16%}
  .brands a{animation:roll linear both;animation-timeline:view()}.brands a:nth-child(even){--from:90px}
- .why dl div{animation:roll linear both;animation-timeline:view();--from:110px}
+ .why dl div{animation:roll linear both;animation-timeline:view();--from:70px}
  .views img,video{animation:open linear both;animation-timeline:view()}
  .visit{animation:widen linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
 }}
-@keyframes rideoff{to{translate:70% 0;rotate:-5deg}}
-@keyframes sayoff{to{translate:var(--off,-24%) 0;opacity:.1}}
+@keyframes cover{from{background:transparent}to{background:var(--ink)}}
+@keyframes dive{60%{opacity:1}to{scale:2.5;opacity:0}}
+@keyframes through{70%{opacity:1}to{scale:2.2;translate:-6% 30%;opacity:0}}
+@keyframes ridein{entry 0%{translate:75vw 0;rotate:4deg}contain 8%{translate:0 0;rotate:0deg}contain 82%{translate:0 0;rotate:0deg}exit 90%{translate:-95vw 0;rotate:-4deg}}
+@keyframes drift{from{translate:-16vw 0}to{translate:16vw 0}}
+@keyframes plate{entry 60%{opacity:0}contain 10%{opacity:1}contain 85%{opacity:1}exit 35%{opacity:0}}
+@keyframes pan{from{translate:0 -6%}to{translate:0 6%}}
 @keyframes lane{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes flow{entry 0%{translate:0 var(--rise,48px);opacity:.15}entry 85%{translate:0 0;opacity:1;scale:1}exit 25%{translate:0 0;opacity:1;scale:1}exit 100%{translate:0 -24px;opacity:.15;scale:.93}}
 @keyframes lean{from{transform:translateX(-90px) skewX(-14deg);opacity:.15}to{transform:none;opacity:1}}
@@ -156,21 +187,20 @@ header{view-transition-name:top}
 @media(max-width:860px){
  #menu{display:inline-flex;min-height:44px;padding:6px 16px}.top{flex-wrap:wrap;gap:0 12px;padding-top:10px;padding-bottom:10px;min-height:64px}
  nav{display:none;width:100%;flex-direction:column;padding-bottom:12px}nav.open{display:flex}
- .hero{grid-template-columns:minmax(0,1fr)}.hero-say{padding:28px var(--gut)}.hero-say .btn{padding:9px 16px}.hero-say p{margin-bottom:16px}
- .hero-bike{min-height:0;padding-bottom:14px}.hero-bike img{position:static;height:260px;padding:8px 20px}.hero-tag{position:static;display:block;text-align:left;padding:0 var(--gut)}.budget{margin-left:0}.dots{height:92px}.dots i{width:8px;height:8px}
- .det,.contact,.why,.visit .wrap{grid-template-columns:minmax(0,1fr)}.visit .btns{justify-content:flex-start}
+ .stand{width:min(92vw,calc(60vh*var(--ar)))}.word{transform:translate(-50%,-135%)}.dive-in,.slide-in{padding-bottom:0}.plate{bottom:92px}.dive-in{padding-bottom:98px}
+ .budget{margin-left:0}.dots{height:104px}.dots i{width:8px;height:8px}
+ .det,.contact{grid-template-columns:minmax(0,1fr)}.why dl{grid-template-columns:repeat(2,minmax(0,1fr))}
  #quick{position:sticky;bottom:0;z-index:15;display:flex;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}#quick .btn{flex:1;padding:9px 10px}#toast{bottom:90px}
 }
-@media(max-width:560px){.lane span:nth-of-type(odd){display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.bike h3{font-size:17px}.facts{font-size:15px;display:block}.facts span{display:block}.logo img{width:62px}.logo{font-size:20px}.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.why dl div{grid-template-columns:1fr}}
+@media(max-width:560px){.lane span:nth-of-type(odd){display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.bike h3{font-size:17px}.facts{font-size:15px;display:block}.facts span{display:block}.logo img{width:62px}.logo{font-size:20px}.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.visit:after{background:linear-gradient(180deg,rgba(12,23,17,.7),rgba(12,23,17,.88))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
+</style></head><body class="home">
 <a class="skip" href="#app" onclick="event.preventDefault();app.focus()">Skip to content</a>
-<header><div class="wrap top"><a class="logo" href="#/"><img src="data:image/webp;base64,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" alt="" width="240" height="128"><span id="companyName">PK Enterprise</span></a>
-<button id="menu" class="btn line" type="button" aria-expanded="false" aria-controls="nav" onclick="menu()">Menu</button>
+<header><div class="wrap top"><a class="logo" href="#/"><img src="data:image/webp;base64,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" alt="" width="240" height="128"><span id="companyName">PK Enterprise</span></a>
+<button id="menu" class="btn onink" type="button" aria-expanded="false" aria-controls="nav" onclick="menu()">Menu</button>
 <nav id="nav" aria-label="Main"><a href="#/bikes" onclick="fresh()">All bikes</a><a href="#/brands">Brands</a><a href="#/revoo">REVOO</a><a href="#/about">About us</a><a href="#/contact">Contact</a></nav></div></header>
-<main id="app" tabindex="-1"><section class="hero"><div class="hero-say"><h1>Dive into EV</h1><p>Your trusted EV partner</p><div class="btns"><a class="btn gold" href="#/bikes">See all 57 bikes</a><a class="btn onink" href="#/contact">Visit the showroom</a></div></div>
-<a class="hero-bike" href="#/bike/664d23d0-6d40-44ae-b476-c1066eb804bf"><img src="img/1796760760092-0.webp" srcset="img/1796760760092-0.webp 560w,img/1796760760092-1.webp 1000w" sizes="(max-width:860px) 215px,460px" width="560" height="560" alt="VMOTO STASH" fetchpriority="high"><span class="hero-tag"><b>VMOTO STASH</b>BDT 14,90,000</span></a></section></main>
-<script>/* The hero above is a ready-made copy so it shows at once; home() redraws it from the database. */if(!/^#?\/?$/.test(location.hash))document.getElementById("app").innerHTML='<div class="wrap page soft">Loading bikes…</div>'</script>
+<main id="app" tabindex="-1"><section class="dive"><div class="dive-in"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/scene-night-m.webp"><img src="img/scene-night.webp" width="1400" height="788" alt="Electric motorcycle on a city road at night" fetchpriority="high"></picture><div class="dive-say"><h1>Dive into EV</h1><div class="dive-foot"><p>Your trusted EV partner</p><div class="btns"><a class="btn gold" href="#/bikes">See all 57 bikes</a><a class="btn onink" href="#/contact">Visit the showroom</a></div></div></div></div></section></main>
+<script>/* The hero above is a ready-made copy so it shows at once; home() redraws it from the database. */if(!/^#?\/?$/.test(location.hash)){document.body.className='';document.getElementById("app").innerHTML='<div class="wrap page soft">Loading bikes…</div>'}</script>
 <footer id="ft"></footer><div id="quick"></div><div id="toast" role="status"></div>
 <script>
 const SUPABASE_URL='https://jzjstimfyeflztzsmsge.supabase.co';
@@ -281,32 +311,57 @@ const brandGrid=()=>`<div class="brands">${K.map(k=>`<a href="#/brand/${esc(k.id
 const CLAIM='<p class="note">Range and speed are the makers’ figures. Load, roads and riding style change both. Confirm price and stock with the showroom before you buy.</p>';
 
 /* ---------- HOME ---------- */
+// Opening scene and full-screen bikes. Each needs a prepared picture in /img, and shows only while that bike is still listed.
+const NIGHT='1796761277763';
+const SHOW=[['1796760760092','STASH','#e8b92a','#14221b',970,636,1060],['1796759916830','ORION','#0c6f69','#ffffff',1000,965,1000],['1796671957868','MIKU','#c2330f','#ffffff',634,467,800],['1796759774811','FINIX','#7cc242','#14221b',921,1000,900]];
+const byPhoto=k=>B.find(x=>photos(x).some(u=>u.includes('/'+k)));
+const slide=([k,word,bg,fg,w,h,max])=>{const x=byPhoto(k);if(!x)return '';const r=short(x.range_km,'km'),v=short(x.top_speed,'km/h');return `<section class="slide" style="--bg:${bg};--fg:${fg};--n:${word.length};--ar:${(w/h).toFixed(3)};--max:${max}px"><div class="slide-in"><div class="word" aria-hidden="true">${word}</div><div class="stand"><img src="img/cut-${k}.webp" width="${w}" height="${h}" alt="${esc(x.name.trim())}" loading="lazy" decoding="async"></div><div class="plate"><div><h2>${esc(x.name.trim())}</h2><p>${[tk(x.price),r&&r+' range',v].filter(Boolean).join(', ')}</p></div><a class="btn" href="#/bike/${esc(x.id)}">See this bike</a></div></div></section>`};
+const scene=(n,alt)=>`<img src="img/scene-${n}.webp" srcset="img/scene-${n}-m.webp 800w,img/scene-${n}.webp 1400w" sizes="100vw" width="1400" height="788" alt="${alt}" loading="lazy" decoding="async">`;
 const BUDGETS=[75000,100000,150000,200000,300000];
 function home(){
- const lead=B.find(x=>x.featured&&photos(x)[0])||B.find(x=>photos(x)[0]),more=B.filter(x=>x.featured&&x!==lead).slice(0,8);
+ const night=byPhoto(NIGHT),shown=SHOW.map(q=>byPhoto(q[0])),more=B.filter(x=>x.featured&&!shown.includes(x)).slice(0,8);
  const far=Math.max(100,Math.ceil(Math.max(0,...ALL.map(km))/10)*10),at=d=>(d-10)/(far-10),seen={};
  const dots=ALL.filter(x=>km(x)>=10).sort((a,b)=>km(a)-km(b)).map(x=>{const d=Math.round(km(x)/5)*5,n=seen[d]=(seen[d]??-1)+1;return `<i data-km="${km(x)}" data-p="${+x.price||0}" style="left:calc(var(--thumb)/2 + ${at(d).toFixed(4)}*(100% - var(--thumb)) + ${Math.floor(n/8)*11}px);bottom:${6+n%8*11}px"></i>`}).join('');
- app.innerHTML=`<section class="hero"><div class="hero-say"><h1>${esc(S.hero_title||'Ride electric in Dhaka')}</h1><p>${esc(S.hero_text||'Find the electric bike that fits your daily ride.')}</p><div class="btns"><a class="btn gold" href="#/bikes" onclick="Q={}">See all ${ALL.length} bikes</a><a class="btn onink" href="#/contact">Visit the showroom</a></div></div>
- ${lead?`<a class="hero-bike" href="#/bike/${esc(lead.id)}">${pic(photos(lead)[0],lead.name,'fetchpriority="high"','(max-width:860px) 215px,460px')}<span class="hero-tag"><b>${esc(lead.name.trim())}</b>${tk(lead.price)}</span></a>`:''}</section>
+ app.innerHTML=`<section class="dive"><div class="dive-in"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/scene-night-m.webp"><img src="img/scene-night.webp" width="1400" height="788" alt="${esc(night?.name||'Electric motorcycle')} on a city road at night" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas><div class="dive-say"><h1>${esc(S.hero_title||'Ride electric in Dhaka')}</h1><div class="dive-foot"><p>${esc(S.hero_text||'Find the electric bike that fits your daily ride.')}</p><div class="btns"><a class="btn gold" href="#/bikes" onclick="Q={}">See all ${ALL.length} bikes</a><a class="btn onink" href="#/contact">Visit the showroom</a></div></div></div></div></section>
  <section class="finder" aria-label="Find a bike by distance"><div class="wrap"><div class="ask"><label for="km">How far do you ride in a day? <output id="kmo" for="km"></output></label>
  <div class="budget"><label for="bud">Budget</label><select id="bud" onchange="find(true)"><option value="0">Any price</option>${BUDGETS.map(b=>`<option value="${b}" ${Q.max==b?'selected':''}>Up to ${tk(b)}</option>`).join('')}</select></div></div>
  <div class="dots" aria-hidden="true">${dots}</div></div>
  <div class="road"><div class="wrap"><div class="lane">${[25,50,75,100,125,150,175].filter(d=>d<far-4).map(d=>`<span style="left:calc(var(--thumb)/2 + ${at(d).toFixed(4)}*(100% - var(--thumb)))">${d} km</span>`).join('')}<input id="km" type="range" min="10" max="${far}" step="5" value="${Q.min||60}" oninput="played=true;find()"></div></div></div></section>
  <div class="wrap"><section class="sec" style="padding-top:44px"><div class="head"><h2 id="fh" aria-live="polite"></h2><a id="fall" href="#/bikes" onclick="Q={min:+$('#km').value,max:+$('#bud').value,sort:'l'}">See them all</a></div><div id="fg" class="grid four"></div><p class="note">Each dot on the road is one model, placed at the range its maker lists, or the lower figure when there are two. Load, roads and riding style change real range. The cheapest matches are shown first.</p></section>
+ </div><div style="margin-top:clamp(56px,8vw,104px)">${SHOW.map(slide).join('')}</div><div class="wrap">
  ${S.promotional_video_url?`<section class="sec"><h2 style="margin-bottom:24px">See the bikes in action</h2><video controls playsinline preload="metadata" src="${esc(S.promotional_video_url)}"></video></section>`:''}
  ${more.length?`<section class="sec"><div class="head"><h2>Picked by our team</h2></div><div class="grid">${more.map(card).join('')}</div></section>`:''}
  <section class="sec"><div class="head"><h2>Just arrived</h2><a href="#/bikes" onclick="Q={}">See all bikes</a></div><div class="grid four">${B.slice(0,8).map(card).join('')||'<p class="soft">New bikes will appear here soon.</p>'}</div></section>
  ${K.length?`<section class="sec"><div class="head"><h2>Shop by brand</h2></div>${brandGrid()}</section>`:''}
- <section class="sec why"><div><h2>Why ride electric?</h2><p class="soft" style="margin-top:16px">Tell us your daily route and budget, and we will help you choose.</p></div><dl><div><dt>No fuel to buy</dt><dd>You charge from a normal socket instead of queuing at the pump.</dd></div><div><dt>Quiet in traffic</dt><dd>The motor makes very little noise and pulls smoothly from a stop.</dd></div><div><dt>No exhaust</dt><dd>Nothing comes out of a tailpipe while you ride through the city.</dd></div><div><dt>Range you can plan</dt><dd>Every model lists its range, so you can match it to your day.</dd></div></dl></section></div>${visit()}`;
- find();drive();
+ </div><section class="why">${scene('hills','Rider on an electric motorcycle passing green hills')}<div class="wrap"><h2>Why ride electric?</h2></div><div class="wrap"><dl><div><dt>No fuel to buy</dt><dd>You charge from a normal socket instead of queuing at the pump.</dd></div><div><dt>Quiet in traffic</dt><dd>The motor makes very little noise and pulls smoothly from a stop.</dd></div><div><dt>No exhaust</dt><dd>Nothing comes out of a tailpipe while you ride through the city.</dd></div><div><dt>Range you can plan</dt><dd>Every model lists its range, so you can match it to your day.</dd></div></dl></div></section>${visit()}`;
+ find();drive();setTimeout(streaks,1500); // after the page has settled
+
 }
-const visit=()=>`<section class="visit"><div class="wrap"><div><h2>See them at the showroom</h2><p>${esc(address())}</p></div><div class="btns">${waBtn('I want to visit your showroom','Message us on WhatsApp','gold')}${callBtn('onink')}<a class="btn onink" target="_blank" rel="noopener" href="${esc(map())}">Get directions</a></div></div></section>`;
+const visit=()=>`<section class="visit">${scene('lot','')}<div class="wrap"><div><h2>See them at the showroom</h2><p>${esc(address())}</p></div><div class="btns">${waBtn('I want to visit your showroom','Message us on WhatsApp','gold')}${callBtn('onink')}<a class="btn onink" target="_blank" rel="noopener" href="${esc(map())}">Get directions</a></div></div></section>`;
 function find(){
  const el=$('#km'),d=+el.value,max=+$('#bud').value,r=pick(ALL,{min:d,max,sort:'l'}),top=r.slice(0,4),key=top.map(x=>x.id).join();
  el.closest('.lane').style.setProperty('--x',(d-el.min)/(el.max-el.min));el.setAttribute('aria-valuetext',d+' km');$('#kmo').textContent=d+' km';
  document.querySelectorAll('.dots i').forEach(i=>i.classList.toggle('off',+i.dataset.km<d||(max>0&&!(+i.dataset.p>0&&+i.dataset.p<=max))));
  $('#fh').textContent=r.length?`${models(r.length)} list${r.length==1?'s':''} ${d} km or more`:`No model lists ${d} km at this price`;$('#fall').hidden=r.length<5;
  const g=$('#fg');if(g.dataset.key!==key||!key){g.dataset.key=key;g.innerHTML=top.map(card).join('')||'<p class="soft">Raise the budget or shorten the distance to see bikes.</p>'}
+}
+// Light trails rushing past the road's vanishing point; scrolling faster makes them run faster.
+function streaks(){
+ const c=$('.dive canvas');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const g=c.getContext('2d'),N=innerWidth<700?34:70,L=Array.from({length:N},()=>({a:Math.random()*6.283,z:Math.random(),w:.5+Math.random(),h:Math.random()}));
+ let speed=.004,last=scrollY,on=false;
+ const size=()=>{c.width=c.clientWidth;c.height=c.clientHeight};size();
+ const ro=new ResizeObserver(size);ro.observe(c);
+ const tick=()=>{
+  if(!c.isConnected){ro.disconnect();io.disconnect();return}if(!on)return;
+  const W=c.width,H=c.height,x=W*.57,y=H*.46,R=Math.hypot(W,H)*.75,v=Math.abs(scrollY-last);last=scrollY;speed+=(.004+Math.min(v,90)*.0005-speed)*.12;
+  g.clearRect(0,0,W,H);g.lineCap='round';
+  for(const s of L){s.z+=speed*(.5+s.w);if(s.z>1){s.z=0;s.a=Math.random()*6.283}
+   const p=s.z**3,q=Math.max(0,s.z-.05-speed*5)**3,cx=Math.cos(s.a),cy=Math.sin(s.a)*.62;
+   g.strokeStyle=(s.h<.55?'rgba(255,214,140,':s.h<.8?'rgba(170,215,255,':'rgba(255,90,60,')+Math.min(.75,p*2.2)+')';g.lineWidth=.6+p*5*s.w;
+   g.beginPath();g.moveTo(x+cx*R*q,y+cy*R*q);g.lineTo(x+cx*R*p,y+cy*R*p);g.stroke()}
+  requestAnimationFrame(tick)};
+ const io=new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){last=scrollY;requestAnimationFrame(tick)}});io.observe(c);
 }
 // Once per visit the marker drives out to its starting point, to show that it moves.
 function drive(){
@@ -427,7 +482,7 @@ function route(e){
  document.startViewTransition(()=>show(e)).ready.catch(()=>{}); // a skipped animation still shows the page
 }
 function show(e){
- const [p,a]=location.hash.replace(/^#\/?/,'').split('/'),from=e?.oldURL?.split('#/')[1]||'';menu(false);
+ const [p,a]=location.hash.replace(/^#\/?/,'').split('/'),from=e?.oldURL?.split('#/')[1]||'';menu(false);document.body.classList.toggle('home',!p||!(p in TITLES||p=='bike'||p=='brand'));
  const name={'':home,bikes,brands,revoo:()=>brandPage(revooId()),about,contact,admin:()=>{admin()},bike:()=>detail(a),brand:()=>{brandPage(a)}}[p]||home;
  const title=name();chrome(p=='bike'?title:'');$('#quick').hidden=p=='admin';
  const brand=p=='brand'&&K.find(k=>k.id==a)?.name;document.title=[title||brand||TITLES[p],company()+' | Electric Bike Showroom in Dhaka'].filter(Boolean).join(' | ');
@@ -436,7 +491,7 @@ function show(e){
  window.scrollTo(0,p=='bikes'&&from.startsWith('bike/')?listY:0);if(e)app.focus({preventScroll:true});
  morph(p=='bike'?$('.shot'):from.startsWith('bike/')?[...document.querySelectorAll('a.bike')].find(c=>c.hash=='#/'+from)?.querySelector('.ph'):null);
 }
-document.addEventListener('click',e=>{const c=e.target.closest('a.bike,a.hero-bike');if(!c)return;if(location.hash=='#/bikes')listY=scrollY;morph(c.querySelector('.ph')||c.querySelector('img'))});
+document.addEventListener('click',e=>{const c=e.target.closest('a.bike');if(!c)return;if(location.hash=='#/bikes')listY=scrollY;morph(c.querySelector('.ph'))});
 window.addEventListener('hashchange',route);
 load().then(()=>route()).catch(e=>{console.error(e);window.removeEventListener('hashchange',route);window.addEventListener('hashchange',()=>location.reload());chrome();
  app.innerHTML=`<section class="wrap page"><h1>The bike list did not load</h1><p>Check your internet connection and try again. You can also reach the showroom directly.</p><div class="btns"><button class="btn" onclick="location.reload()">Try again</button>${waBtn('I want to know about your electric bikes','Message us on WhatsApp','line')}${callBtn()}</div></section>`});
