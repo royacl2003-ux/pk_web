@@ -1,0 +1,31 @@
+// Checks the pure helpers in index.html. Run: node test.mjs
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+const src=html.split('/* helpers:')[1].split('/* end helpers */')[0];
+const {tk,photos,packPhotos,km,unit,short,pick,md}=new Function('/*'+src+';return {tk,photos,packPhotos,km,unit,short,pick,md}')();
+
+assert.equal(tk(1490000),'BDT 14,90,000');
+assert.equal(tk(0),'Price on request');
+assert.deepEqual(photos({image_url:null}),[]);
+assert.deepEqual(photos({image_url:'a.png'}),['a.png']);
+assert.deepEqual(photos({image_url:'["a","b"]'}),['a','b']);
+assert.deepEqual(photos({image_url:'[broken'}),[]);
+for(const v of [null,'a.png','["a","b"]'])assert.equal(packPhotos(photos({image_url:v})),v);
+assert.equal(km({range_km:'50–150 km (battery dependent)'}),50);
+assert.equal(km({range_km:null}),0);
+assert.equal(unit('70–80','km'),'70–80 km');
+assert.equal(unit('110 km (claimed)','km'),'110 km (claimed)');
+assert.equal(unit(null,'km'),'');
+assert.equal(short('60V: 40 km/h | 72V: 35 km/h','km/h'),'40 km/h');
+assert.equal(short('95 km (catalogue estimate)','km/h'),'');
+assert.equal(short('65 Km/H','km/h'),'65 km/h');
+assert.equal(short('110','km/h'),'110 km/h');
+assert.equal(short('Up to 180 km (claimed)','km'),'180 km');
+const list=[{name:'A',price:0,range_km:'90'},{name:'B',price:200,range_km:'50'},{name:'C',price:100,range_km:'80'}],names=o=>pick(list,o).map(x=>x.name).join('');
+assert.equal(names({sort:'l'}),'CBA');
+assert.equal(names({sort:'h'}),'BCA');
+assert.equal(names({max:150}),'C');
+assert.equal(names({min:80}),'AC');
+assert.equal(md('## Hi\n- **x** <img>\nbye'),'<h3>Hi</h3><ul><li><b>x</b> &lt;img&gt;</li></ul><p>bye</p>');
+console.log('ok');
